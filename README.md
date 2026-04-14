@@ -29,11 +29,15 @@ Developed a REST API using **FastAPI** in `app.py`.
 ---
 
 ##  Project Structure
-```text
-MLOPS_22F3839_DOCKER_ASSIGN/
 ├── app.py              # FastAPI application
 ├── model.py            # ML Model training script
 ├── Dockerfile          # Docker configuration instructions
 ├── requirments.txt     # Python library dependencies
 ├── commands.txt        # All executed terminal commands
 └── README.md           # Project documentation
+
+## Github link:
+https://github.com/saaad16/Docker-Based-ML-Deployment.git
+
+## DockerHUb:
+https://hub.docker.com/repository/docker/msaad4321/ml-api-image/general 
