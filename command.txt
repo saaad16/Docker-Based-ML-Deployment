@@ -1,0 +1,65 @@
+# ==========================================================
+# FULL WORKFLOW: ML API CONTAINERIZATION & DEPLOYMENT
+# ==========================================================
+
+# --- STEP 1: PREPARE ENVIRONMENT ---
+# Install the necessary libraries on your local machine to test the code
+py -m pip install fastapi uvicorn scikit-learn numpy
+
+# --- STEP 2: TEST CODE LOCALLY (TASK 1 & 2) ---
+# Run the model script to see training output (Screenshot: Model training output)
+py model.py
+
+# Run the API locally to verify it works before Docker
+# (Test in browser at http://127.0.0.1:8000/docs)
+py -m uvicorn app:app --reload
+
+
+# --- STEP 3: DOCKERIZATION (TASK 3 & 4) ---
+# Build the Docker image (Screenshot: Docker build command)
+# Note: Ensure you renamed the file to 'Dockerfile'
+docker build -t ml-api-image .
+
+# View images to confirm it was created (Screenshot: Docker images list)
+docker images
+
+
+# --- STEP 4: DEPLOY LOCALLY (TASK 5) ---
+# Run the container from your local image (Screenshot: Running container)
+docker run -d -p 8000:8000 --name ml-api-container ml-api-image
+
+# Check logs to see training inside Docker (Optional proof)
+docker logs ml-api-container
+
+
+# --- STEP 5: PUSH TO CLOUD (TASK 6) ---
+# 1. Log in to your Docker Hub account
+docker login
+
+# 2. Tag your image for Docker Hub (Replace with your username)
+docker tag ml-api-image msaad4321/ml-api-image:v1
+
+# 3. Push the image to Docker Hub (Screenshot: Docker push success)
+docker push msaad4321/ml-api-image:v1
+
+
+# --- STEP 6: CLEANUP & CLOUD VERIFICATION (TASK 7 & 8) ---
+# Stop and remove everything local to prove the cloud version works
+docker stop ml-api-container
+docker rm ml-api-container
+docker rmi ml-api-image
+docker rmi msaad4321/ml-api-image:v1
+
+# Pull the image from Docker Hub (Screenshot: Docker pull success)
+docker pull msaad4321/ml-api-image:v1
+
+# Run the image you just pulled from the cloud
+docker run -d -p 8000:8000 --name ml-cloud-app msaad4321/ml-api-image:v1
+
+
+# --- STEP 7: FINAL VERIFICATION ---
+# 1. Check if the container is running
+docker ps
+
+# 2. Final API Test (Screenshot: API prediction result)
+# Open in browser: http://localhost:8000/predict?size=1500
